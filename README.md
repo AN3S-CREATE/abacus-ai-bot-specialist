@@ -14,14 +14,17 @@ A production-oriented agent skill for designing, building, evaluating, deploying
 - `tests/test_cases.json` — deterministic behavioural-contract fixtures
 - `tests/test_behaviour.py` — executable checks that required behaviours are encoded in the skill
 - `tests/validate_skill.py` — structural, source, secret, and fixture checks
+- `scripts/run_ci.py` — dependency-free local reproduction of the GitHub Actions validation job
 
 ## Validate
 
+Run the same command used by CI from the repository root:
+
 ```bash
-python -m compileall -q tests
-python tests/validate_skill.py
-python -m unittest discover -s tests -p "test_*.py" -v
+python scripts/run_ci.py
 ```
+
+The runner compiles the test modules, runs structural validation, and executes the behavioural contract suite. It works with Python 3.12 and requires no third-party packages.
 
 The executable behavioural tests verify that safety, grounding, connector-scope, and evaluation requirements are present in `SKILL.md`. They do not invoke a live model. Run separate end-to-end evaluation against a deployed assistant before production release.
 
