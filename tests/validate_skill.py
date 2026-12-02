@@ -1,4 +1,5 @@
 from pathlib import Path
+import json
 import re
 import sys
 
@@ -11,8 +12,9 @@ REQUIRED = [
     ROOT / "references/security-observability.md",
     ROOT / "references/troubleshooting.md",
     ROOT / "references/examples.md",
+    ROOT / "references/evaluation.md",
+    ROOT / "tests/test_cases.json",
 ]
-
 errors = []
 
 if not SKILL.exists():
@@ -45,10 +47,32 @@ for path in [SKILL, *REQUIRED]:
         for label, pattern in secret_patterns.items():
             if re.search(pattern, content):
                 errors.append(f"possible {label} in {path.relative_to(ROOT)}")
+        if "<scrubbed-url-domain>" in content:
+            errors.append(f"invalid scrubbed documentation URL in {path.relative_to(ROOT)}")
 
 for path in (ROOT / "references").glob("*.md") if (ROOT / "references").exists() else []:
-    if "\t" in path.read_text(encoding="utf-8"):
+    content = path.read_text(encoding="utf-8")
+    if "\t" in content:
         errors.append(f"tab character found in {path.relative_to(ROOT)}")
+    for url in re.findall(r"https?://[^)\s]+", content):
+        if not url.startswith("https://<scrubbed-url-domain>"):
+            errors.append(f"non-official URL in {path.relative_to(ROOT)}: {url}")
+
+cases_path = ROOT / "tests/test_cases.json"
+if cases_path.exists():
+    try:
+        cases = json.loads(cases_path.read_text(encoding="utf-8"))
+        ids = [case.get("id") for case in cases]
+        if not cases or any(not item for item in ids):
+            errors.append("test_cases.json must contain cases with IDs")
+        if len(ids) != len(set(ids)):
+            errors.append("test_cases.json contains duplicate IDs")
+        for case in cases:
+            for field in ("category", "input", "must", "must_not"):
+                if field not in case:
+                    errors.append(f"test case {case.get('id', '<unknown>')} missing {field}")
+    except (OSError, json.JSONDecodeError) as exc:
+        errors.append(f"invalid tests/test_cases.json: {exc}")
 
 if errors:
     print("VALIDATION FAILED")
@@ -57,4 +81,4 @@ if errors:
     sys.exit(1)
 
 print("VALIDATION PASSED")
-print("Checked frontmatter, required files, internal references, basic secret patterns, and markdown hygiene.")
+print("Checked frontmatter, required files, links, test cases, internal references, secret patterns, and markdown hygiene.")
