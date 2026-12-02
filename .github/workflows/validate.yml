@@ -10,15 +10,15 @@ permissions:
 
 jobs:
   validate:
+    name: Structural and behavioural validation
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Compile test modules
-        run: python -m compileall -q tests
-      - name: Run structural validation
-        run: python tests/validate_skill.py
-      - name: Run behavioural contract tests
-        run: python -m unittest discover -s tests -p "test_*.py" -v
+      - name: Reproduce local CI checks
+        run: python scripts/run_ci.py
