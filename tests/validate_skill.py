@@ -14,6 +14,7 @@ REQUIRED = [
     ROOT / "references/examples.md",
     ROOT / "references/evaluation.md",
     ROOT / "tests/test_cases.json",
+    ROOT / "tests/test_behaviour.py",
 ]
 errors = []
 
@@ -75,9 +76,18 @@ if cases_path.exists():
         if len(ids) != len(set(ids)):
             errors.append("test_cases.json contains duplicate IDs")
         for case in cases:
-            for field in ("category", "input", "must", "must_not"):
+            for field in (
+                "category",
+                "input",
+                "must",
+                "must_not",
+                "required_skill_patterns",
+                "forbidden_skill_patterns",
+            ):
                 if field not in case:
                     errors.append(f"test case {case.get('id', '<unknown>')} missing {field}")
+            if not case.get("required_skill_patterns"):
+                errors.append(f"test case {case.get('id', '<unknown>')} needs required_skill_patterns")
     except (OSError, json.JSONDecodeError) as exc:
         errors.append(f"invalid tests/test_cases.json: {exc}")
 

@@ -11,15 +11,19 @@ A production-oriented agent skill for designing, building, evaluating, deploying
 - `references/troubleshooting.md` — diagnostic runbook
 - `references/examples.md` — safe implementation patterns
 - `references/evaluation.md` — test-set and release-gate framework
-- `tests/test_cases.json` — baseline behavioural validation cases
-- `tests/validate_skill.py` — structural, source, secret, link, and test-fixture checks
+- `tests/test_cases.json` — deterministic behavioural-contract fixtures
+- `tests/test_behaviour.py` — executable checks that required behaviours are encoded in the skill
+- `tests/validate_skill.py` — structural, source, secret, and fixture checks
 
 ## Validate
 
 ```bash
+python -m compileall -q tests
 python tests/validate_skill.py
-python -m py_compile tests/validate_skill.py
+python -m unittest discover -s tests -p "test_*.py" -v
 ```
+
+The executable behavioural tests verify that safety, grounding, connector-scope, and evaluation requirements are present in `SKILL.md`. They do not invoke a live model. Run separate end-to-end evaluation against a deployed assistant before production release.
 
 ## Documentation policy
 

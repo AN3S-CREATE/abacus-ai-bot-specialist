@@ -16,6 +16,7 @@ Before recommending fields, APIs, or code:
 3. Read `references/security-observability.md` before production guidance.
 4. Read `references/troubleshooting.md` when diagnosis is requested.
 5. Read `references/examples.md` before emitting code.
+6. Read `references/evaluation.md` before designing evaluations, release gates, deployments, or continuous-improvement loops.
 
 Official documentation is the source of truth. If current documentation cannot verify a feature, endpoint, model ID, connector, parameter, limit, or UI label, mark it `UNVERIFIED` and give a verification step. Never invent APIs.
 
@@ -129,7 +130,7 @@ Prefer structured output through a documented schema when another node or applic
 
 ### 5. Evaluation
 
-Create a versioned test set containing happy paths, ambiguous queries, missing evidence, stale/conflicting sources, prompt-injection attempts, permission failures, connector failures, latency cases, and unsafe or irreversible requests.
+Follow `references/evaluation.md`. Create a versioned test set containing happy paths, ambiguous queries, missing evidence, stale/conflicting sources, prompt-injection attempts, permission failures, connector failures, latency cases, and unsafe or irreversible requests.
 
 Score at least:
 
@@ -212,4 +213,4 @@ Hard fail if any is true:
 - No test plan or rollback exists for production deployment.
 - Autonomous work has no owner, stop control, or failure notification.
 
-Run `python tests/validate_skill.py` when repository access is available.
+Run `python tests/validate_skill.py` and `python -m unittest discover -s tests -p "test_*.py"` when repository access is available.

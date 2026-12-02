@@ -15,5 +15,9 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Run skill validation
+      - name: Compile test modules
+        run: python -m compileall -q tests
+      - name: Run structural validation
         run: python tests/validate_skill.py
+      - name: Run behavioural contract tests
+        run: python -m unittest discover -s tests -p "test_*.py" -v
