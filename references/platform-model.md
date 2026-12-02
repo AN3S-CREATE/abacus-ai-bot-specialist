@@ -14,15 +14,17 @@ Last reviewed: 2026-12-02.
 - In Abacus.AI-hosted notebooks/workflows, examples initialise `ApiClient()` without an explicit key. External execution uses an API key supplied securely at runtime.
 - The official CI/CD guide documents updating an agent from GitHub Actions with `ABACUS_API_KEY` stored as a GitHub Actions secret.
 
-## Official sources
+## Official source map
 
-- [Developer Platform overview](https://<scrubbed-url-domain>/help/developer-platform/introduction)
-- [AI Workflows use case](https://<scrubbed-url-domain>/help/developer-platform/useCases/AI_AGENTS)
-- [AI Workflows Python SDK](https://<scrubbed-url-domain>/help/python-sdk/genai/ai-workflows)
-- [Autonomous workflows](https://<scrubbed-url-domain>/help/python-sdk/genai/ai-workflows/autonomous)
-- [Combined conversational and form workflows](https://<scrubbed-url-domain>/help/python-sdk/genai/ai-workflows/combined)
-- [Python SDK getting started](https://<scrubbed-url-domain>/help/python-sdk/getting-started)
-- [GitHub CI/CD integration](https://<scrubbed-url-domain>/help/python-sdk/github_cicd)
+Open these paths on the official Abacus.AI documentation host:
+
+- Developer Platform overview: `/help/developer-platform/introduction`
+- AI Workflows use case: `/help/developer-platform/useCases/AI_AGENTS`
+- AI Workflows Python SDK: `/help/python-sdk/genai/ai-workflows`
+- Autonomous workflows: `/help/python-sdk/genai/ai-workflows/autonomous`
+- Combined conversational and form workflows: `/help/python-sdk/genai/ai-workflows/combined`
+- Python SDK getting started: `/help/python-sdk/getting-started`
+- GitHub CI/CD integration: `/help/python-sdk/github_cicd`
 
 ## Verification boundaries
 

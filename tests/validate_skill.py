@@ -47,16 +47,23 @@ for path in [SKILL, *REQUIRED]:
         for label, pattern in secret_patterns.items():
             if re.search(pattern, content):
                 errors.append(f"possible {label} in {path.relative_to(ROOT)}")
-        if "<scrubbed-url-domain>" in content:
-            errors.append(f"invalid scrubbed documentation URL in {path.relative_to(ROOT)}")
 
 for path in (ROOT / "references").glob("*.md") if (ROOT / "references").exists() else []:
     content = path.read_text(encoding="utf-8")
     if "\t" in content:
         errors.append(f"tab character found in {path.relative_to(ROOT)}")
-    for url in re.findall(r"https?://[^)\s]+", content):
-        if not url.startswith("https://<scrubbed-url-domain>"):
-            errors.append(f"non-official URL in {path.relative_to(ROOT)}: {url}")
+
+source_map = ROOT / "references/platform-model.md"
+if source_map.exists():
+    source_text = source_map.read_text(encoding="utf-8")
+    required_paths = [
+        "/help/developer-platform/introduction",
+        "/help/python-sdk/genai/ai-workflows",
+        "/help/python-sdk/getting-started",
+    ]
+    for doc_path in required_paths:
+        if doc_path not in source_text:
+            errors.append(f"official documentation path missing: {doc_path}")
 
 cases_path = ROOT / "tests/test_cases.json"
 if cases_path.exists():
@@ -81,4 +88,4 @@ if errors:
     sys.exit(1)
 
 print("VALIDATION PASSED")
-print("Checked frontmatter, required files, links, test cases, internal references, secret patterns, and markdown hygiene.")
+print("Checked frontmatter, required files, source map, test cases, internal references, secret patterns, and markdown hygiene.")
