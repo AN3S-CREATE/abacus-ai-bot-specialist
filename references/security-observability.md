@@ -12,6 +12,15 @@
 - Redact personal, credential, financial, and customer data before telemetry or evaluation storage.
 - Verify connector authorisation for the intended user scope. Autonomous user connectors are user-scoped in the official example.
 
+## Data-protection regimes
+
+This skill is not legal advice. When a workflow processes personal data,
+identify the applicable regime with the organisation's privacy owner before
+deployment - for example POPIA (South Africa), GDPR (EU/UK), or
+sector-specific rules. Record the lawful basis, retention period,
+cross-border transfer position, and data-subject handling decisions. Do not
+infer them from this skill.
+
 ## Threat tests
 
 Include tests for prompt injection, indirect injection in documents, data exfiltration requests, cross-user access, privilege escalation, unsafe tool arguments, secret leakage, poisoned retrieval, replay/duplicate actions, and approval bypass.

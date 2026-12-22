@@ -42,7 +42,7 @@ Ask only for missing blockers. Otherwise state assumptions and proceed.
 - Sources of truth and update cadence
 - Required connectors and per-user versus organisation access
 - Actions/tools and approval boundaries
-- Data sensitivity, retention, residency, and access constraints
+- Data sensitivity, retention, residency, applicable privacy regime, and access constraints
 - Expected volume, latency, availability, and budget
 - Quality definition and unacceptable failures
 - Owners for deployment, incidents, and content updates

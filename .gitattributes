@@ -1,0 +1,10 @@
+# Normalise every text file to LF in the repository and in the working tree
+# so Windows and Linux checkouts validate identically.
+* text=auto eol=lf
+
+*.md text eol=lf
+*.py text eol=lf
+*.json text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.toml text eol=lf

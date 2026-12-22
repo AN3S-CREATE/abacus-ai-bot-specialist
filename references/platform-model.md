@@ -1,6 +1,7 @@
 # Verified Abacus.AI platform model
 
 Last reviewed: 2026-12-02.
+Documentation host verified: 2026-12-22.
 
 ## Supported concepts used by this skill
 
@@ -16,7 +17,8 @@ Last reviewed: 2026-12-02.
 
 ## Official source map
 
-Open these paths on the official Abacus.AI documentation host:
+Open these paths under `https://abacus.ai` (for example,
+https://abacus.ai/help/developer-platform/introduction):
 
 - Developer Platform overview: `/help/developer-platform/introduction`
 - AI Workflows use case: `/help/developer-platform/useCases/AI_AGENTS`
